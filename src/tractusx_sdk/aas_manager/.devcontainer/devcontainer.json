@@ -1,0 +1,41 @@
+{
+    "name": "AAS Server Manager Dev Container",
+    "dockerComposeFile": "./docker-compose.yaml",
+    "service": "dev_container",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "runArgs": [
+        "--add-host=host.docker.internal:host-gateway"
+    ],
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "charliermarsh.ruff",
+                "streetsidesoftware.code-spell-checker",
+                "mhutchie.git-graph",
+                "oderwat.indent-rainbow",
+                "medo64.render-crlf",
+                "eamodio.gitlens",
+                "njpwerner.autodocstring",
+                "aaron-bond.better-comments",
+                "vivaxy.vscode-conventional-commits",
+                "tamasfe.even-better-toml",
+                "bierner.github-markdown-preview",
+                "ms-python.debugpy",
+                "yzhang.markdown-all-in-one",
+                "ryanluker.vscode-coverage-gutters",
+                "esbenp.prettier-vscode",
+                "ms-python.mypy-type-checker",
+                "DavidAnson.vscode-markdownlint",
+                "perkovec.emoji",
+                "GitHub.vscode-github-actions",
+                "dbaeumer.vscode-eslint",
+                "mervin.markdown-formatter",
+                "mongodb.mongodb-vscode"
+            ]
+        }
+    },
+
+    "postCreateCommand": "pip install --no-cache-dir -r requirements.txt"
+}

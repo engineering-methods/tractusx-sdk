@@ -1,0 +1,128 @@
+services:
+  dev_container:
+    image: mcr.microsoft.com/devcontainers/python:3.13-bookworm
+    container_name: devcontainer_asm
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    networks:
+      - bridge
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  postgres:
+    container_name: postgres_asm
+    image: postgres:18
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: basyxTestDB
+    command: ["postgres", "-c", "listen_addresses=*"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d basyxTestDB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks:
+      - bridge
+    restart: unless-stopped
+
+  aas_configuration:
+    container_name: aas_basyx_configuration_asm
+    image: eclipsebasyx/basyxconfigurationservice-go:latest
+    pull_policy: always
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin123
+      - POSTGRES_DBNAME=basyxTestDB
+      - POSTGRES_MAXOPENCONNECTIONS=500
+      - POSTGRES_MAXIDLECONNECTIONS=500
+      - POSTGRES_CONNMAXLIFETIMEMINUTES=5
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - bridge
+    restart: "no"
+
+  aas_environment:
+    container_name: aas_environment_asm
+    image: eclipsebasyx/aasenvironment-go:latest
+    pull_policy: always
+    command: ["/app/aasenvironmentservice"]
+    ports:
+      - "8084:8084"
+    environment:
+      - SERVER_PORT=8084
+      - CORS_ALLOWEDORIGINS=*
+      - CORS_ALLOWEDHEADERS=*
+      - CORS_ALLOWEDCREDENTIALS=true
+      - CORS_ALLOWEDMETHODS=GET,POST,PUT,PATCH,DELETE,OPTIONS
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin123
+      - POSTGRES_DBNAME=basyxTestDB
+      - POSTGRES_MAXOPENCONNECTIONS=500
+      - POSTGRES_MAXIDLECONNECTIONS=500
+      - POSTGRES_CONNMAXLIFETIMEMINUTES=5
+      - ABAC_ENABLED=false
+      - GENERAL_AASREGISTRYINTEGRATION=true
+      - GENERAL_SUBMODELREGISTRYINTEGRATION=true
+      - GENERAL_DISCOVERYINTEGRATION=true
+      - GENERAL_EXTERNALURL=http://localhost:8084
+      - GENERAL_AAS_PRECONFIG_PATHS=/app/preconfiguration
+    volumes:
+      - ./preconfiguration:/app/preconfiguration:ro
+    depends_on:
+      aas_configuration:
+        condition: service_completed_successfully
+    networks:
+      - bridge
+    restart: unless-stopped
+
+  aas_environment_slave:
+    container_name: aas_environment_slave_asm
+    image: eclipsebasyx/aasenvironment-go:latest
+    pull_policy: always
+    command: ["/app/aasenvironmentservice"]
+    ports:
+      - "8085:8085"
+    environment:
+      - SERVER_PORT=8085
+      - CORS_ALLOWEDORIGINS=*
+      - CORS_ALLOWEDHEADERS=*
+      - CORS_ALLOWEDCREDENTIALS=true
+      - CORS_ALLOWEDMETHODS=GET,POST,PUT,PATCH,DELETE,OPTIONS
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin123
+      - POSTGRES_DBNAME=basyxTestDB
+      - POSTGRES_MAXOPENCONNECTIONS=500
+      - POSTGRES_MAXIDLECONNECTIONS=500
+      - POSTGRES_CONNMAXLIFETIMEMINUTES=5
+      - ABAC_ENABLED=false
+      - GENERAL_AASREGISTRYINTEGRATION=true
+      - GENERAL_SUBMODELREGISTRYINTEGRATION=true
+      - GENERAL_DISCOVERYINTEGRATION=true
+      - GENERAL_EXTERNALURL=http://localhost:8085
+      - GENERAL_AAS_PRECONFIG_PATHS=/app/preconfiguration
+    volumes:
+      - ./preconfiguration:/app/preconfiguration:ro
+    depends_on:
+      aas_configuration:
+        condition: service_completed_successfully
+    networks:
+      - bridge
+    restart: unless-stopped
+
+networks:
+  bridge:
+
+volumes:
+  postgres_data:

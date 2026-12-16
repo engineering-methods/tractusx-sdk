@@ -1,0 +1,13 @@
+{
+	"base_url": "http://aas_environment_asm:8084/",
+	"https_proxy": null,
+	"http_proxy": null,
+	"time_out": 20,
+	"connection_time_out": 10,
+	"ssl_verify": true,
+	"trust_env": true,
+	"EncodedIds": false,
+	"authentication_settings": {
+		"basic_authentication": {}
+	}
+}

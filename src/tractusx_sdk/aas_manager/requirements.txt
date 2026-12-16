@@ -1,0 +1,8 @@
+# Runtime dependencies
+aas-http-client==1.4.4
+aas-standard-parser==0.8.9
+
+
+# Development and tooling
+pytest>=9.1.1
+python-json-logger>=4.2.0
