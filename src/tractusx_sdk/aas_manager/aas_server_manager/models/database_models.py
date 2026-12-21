@@ -14,7 +14,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #################################################################################
 
-from aas_http_client.classes.Configuration.config_classes import AuthenticationConfig
+from tractusx_sdk.aas_manager.aas_http_client.classes.Configuration.config_classes import AuthenticationConfig
 from pydantic import BaseModel, Field
 
 
