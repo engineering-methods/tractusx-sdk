@@ -1,3 +1,19 @@
+#################################################################################
+# Copyright (c) 2026 :em engineering methods AG
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License, Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0.
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+# either express or implied. See the License for the specific language
+# governing permissions and limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+#################################################################################
+
 """Module to handle connections to AAS repo and registry servers."""
 
 import logging
@@ -51,12 +67,7 @@ class ServerManager:
         if not primary_repo_initialized:
             _logger.warning("Primary AAS server wrapper is not initialized.")
 
-        return (
-            shell_initialized
-            and sm_initialized
-            and repo_initialized
-            and primary_repo_initialized
-        )
+        return shell_initialized and sm_initialized and repo_initialized and primary_repo_initialized
 
     def get_all_repo_wrappers(self) -> list[SdkWrapper]:
         """Get all AAS server wrappers.
@@ -78,13 +89,9 @@ class ServerManager:
             return None
 
         # Assuming the first wrapper in the dictionary is the primary one
-        first_wrapper = next(
-            wrapper for wrapper in self.__repo_server_wrappers.values()
-        )
+        first_wrapper = next(wrapper for wrapper in self.__repo_server_wrappers.values())
         self.__primary_repo_wrapper = first_wrapper
-        _logger.debug(
-            f"Setting the first AAS server wrapper with base URL '{self.__primary_repo_wrapper.base_url}' as primary."
-        )
+        _logger.debug(f"Setting the first AAS server wrapper with base URL '{self.__primary_repo_wrapper.base_url}' as primary.")
         return self.__primary_repo_wrapper
 
     def set_primary_repo_wrapper(self, base_url: str) -> bool:
@@ -94,16 +101,12 @@ class ServerManager:
         :return: True if the primary AAS server wrapper was set, False otherwise
         """
         if base_url not in self.__repo_server_wrappers:
-            _logger.warning(
-                f"AAS server wrapper for base URL '{base_url}' not found. Cannot set as primary."
-            )
+            _logger.warning(f"AAS server wrapper for base URL '{base_url}' not found. Cannot set as primary.")
             return False
 
         wrapper = self.__repo_server_wrappers[base_url]
         self.__primary_repo_wrapper = wrapper
-        _logger.debug(
-            f"Setting AAS server wrapper for base URL '{base_url}' as primary."
-        )
+        _logger.debug(f"Setting AAS server wrapper for base URL '{base_url}' as primary.")
         return True
 
     def set_aas_registry_client(self, client: AasHttpClient) -> None:
@@ -134,9 +137,7 @@ class ServerManager:
         """
         return self.__sm_registry_client
 
-    def add_repository_wrapper(
-        self, wrapper: SdkWrapper, primary: bool = False
-    ) -> None:
+    def add_repository_wrapper(self, wrapper: SdkWrapper, primary: bool = False) -> None:
         """Add a repository wrapper to the manager.
 
         :param wrapper: The repository wrapper to add
@@ -147,20 +148,14 @@ class ServerManager:
             return
 
         if wrapper.base_url in self.__repo_server_wrappers:
-            _logger.warning(
-                f"Repository server wrapper for base URL '{wrapper.base_url}' already exists. Overwriting."
-            )
+            _logger.warning(f"Repository server wrapper for base URL '{wrapper.base_url}' already exists. Overwriting.")
             return
 
         if primary:
             self.__primary_repo_wrapper = wrapper
-            _logger.debug(
-                f"Setting repository server wrapper for base URL '{wrapper.base_url}' as primary."
-            )
+            _logger.debug(f"Setting repository server wrapper for base URL '{wrapper.base_url}' as primary.")
 
-        _logger.debug(
-            f"Adding repository server wrapper for base URL '{wrapper.base_url}'."
-        )
+        _logger.debug(f"Adding repository server wrapper for base URL '{wrapper.base_url}'.")
 
         self.__repo_server_wrappers[wrapper.base_url] = wrapper
 
@@ -170,23 +165,14 @@ class ServerManager:
         :param base_url: The base URL of the repository wrapper to remove
         """
         if base_url in self.__repo_server_wrappers:
-            _logger.debug(
-                f"Removing repository server wrapper for base URL '{base_url}'."
-            )
+            _logger.debug(f"Removing repository server wrapper for base URL '{base_url}'.")
             del self.__repo_server_wrappers[base_url]
 
-            if (
-                self.__primary_repo_wrapper is not None
-                and self.__primary_repo_wrapper.base_url == base_url
-            ):
-                _logger.debug(
-                    f"Removed primary repository server wrapper for base URL '{base_url}'. Resetting primary wrapper."
-                )
+            if self.__primary_repo_wrapper is not None and self.__primary_repo_wrapper.base_url == base_url:
+                _logger.debug(f"Removed primary repository server wrapper for base URL '{base_url}'. Resetting primary wrapper.")
                 self.__primary_repo_wrapper = None
         else:
-            _logger.warning(
-                f"Repository server wrapper for base URL '{base_url}' does not exist. Cannot remove."
-            )
+            _logger.warning(f"Repository server wrapper for base URL '{base_url}' does not exist. Cannot remove.")
 
     def get_or_create_repository_wrapper(self, base_url: str) -> SdkWrapper:
         """Get or create an AAS server wrapper for the given base URL.
@@ -201,14 +187,10 @@ class ServerManager:
             _logger.debug(f"Existing AAS server wrapper key: '{key}'.")
 
         if base_url in self.__repo_server_wrappers:
-            _logger.debug(
-                f"AAS server wrapper for base URL '{base_url}' found in cache."
-            )
+            _logger.debug(f"AAS server wrapper for base URL '{base_url}' found in cache.")
             return self.__repo_server_wrappers[base_url]
 
-        _logger.info(
-            f"AAS server wrapper for base URL '{base_url}' not found in cache. Create new wrapper."
-        )
+        _logger.info(f"AAS server wrapper for base URL '{base_url}' not found in cache. Create new wrapper.")
 
         client_configuration = create_aas_client_configuration(base_url=base_url)
         try:
@@ -219,9 +201,7 @@ class ServerManager:
             return wrapper
 
         except Exception as e:
-            _logger.error(
-                f"Could not create AAS server wrapper for base URL '{base_url}'."
-            )
+            _logger.error(f"Could not create AAS server wrapper for base URL '{base_url}'.")
             raise e
 
     def get_repo_wrapper_for_shell(self, shell_identifier: str) -> SdkWrapper | None:
@@ -234,13 +214,9 @@ class ServerManager:
         if shell_identifier is None:
             raise ValueError("Shell identifier must not be None.")
 
-        _logger.debug(
-            f"Get Asset Administration Shell with ID '{shell_identifier}' from server."
-        )
+        _logger.debug(f"Get Asset Administration Shell with ID '{shell_identifier}' from server.")
 
-        descriptor = self.get_aas_registry_client().shell_registry.get_asset_administration_shell_descriptor_by_id(
-            shell_identifier
-        )
+        descriptor = self.get_aas_registry_client().shell_registry.get_asset_administration_shell_descriptor_by_id(shell_identifier)
 
         if descriptor is None:
             _logger.warning(f"Shell Descriptor with ID '{shell_identifier}' not found.")
@@ -268,9 +244,7 @@ class ServerManager:
 
         return wrapper.get_client()
 
-    def get_repo_wrapper_for_submodel(
-        self, submodel_identifier: str
-    ) -> SdkWrapper | None:
+    def get_repo_wrapper_for_submodel(self, submodel_identifier: str) -> SdkWrapper | None:
         """Get the repository wrapper for a given submodel ID.
 
         :param submodel_id: The identifier of the submodel.
@@ -280,16 +254,10 @@ class ServerManager:
         if submodel_identifier is None:
             raise ValueError("Submodel identifier must not be None.")
 
-        descriptor = (
-            self.__sm_registry_client.submodel_registry.get_submodel_descriptor_by_id(
-                submodel_identifier
-            )
-        )
+        descriptor = self.__sm_registry_client.submodel_registry.get_submodel_descriptor_by_id(submodel_identifier)
 
         if descriptor is None:
-            _logger.warning(
-                f"Submodel Descriptor with ID '{submodel_identifier}' not found."
-            )
+            _logger.warning(f"Submodel Descriptor with ID '{submodel_identifier}' not found.")
             return None
 
         href = descriptor_json_helper.get_endpoint_href_by_index(descriptor)
@@ -297,9 +265,7 @@ class ServerManager:
 
         return self.get_or_create_repository_wrapper(href_data.base_url)
 
-    def get_repo_client_for_submodel(
-        self, submodel_identifier: str
-    ) -> AasHttpClient | None:
+    def get_repo_client_for_submodel(self, submodel_identifier: str) -> AasHttpClient | None:
         """Get the repository client for a given submodel ID.
 
         :param submodel_id: The identifier of the submodel.
@@ -336,9 +302,7 @@ def connect_to_aas_server(
     client_configuration_dict["EncodedIds"] = True
 
     try:
-        wrapper: SdkWrapper | None = sdk_wrapper.create_by_dict(
-            client_configuration_dict, server_secret, server_secret, server_secret
-        )
+        wrapper: SdkWrapper | None = sdk_wrapper.create_by_dict(client_configuration_dict, server_secret, server_secret, server_secret)
     except AASConnectionError as e:
         _logger.error(f"Could not create AAS server wrapper: {e}")
         raise

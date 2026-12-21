@@ -1,26 +1,70 @@
+<!--
+#################################################################################
+
+# Copyright (c) 2026 :em engineering methods AG
+
+#
+
+# This program and the accompanying materials are made available under the
+
+# terms of the Apache License, Version 2.0 which is available at
+
+# https://www.apache.org/licenses/LICENSE-2.0.
+
+#
+
+# Unless required by applicable law or agreed to in writing, software
+
+# distributed under the License is distributed on an "AS IS" BASIS, 
+
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, 
+
+# either express or implied. See the License for the specific language
+
+# governing permissions and limitations under the License.
+
+#
+
+# SPDX-License-Identifier: Apache-2.0
+
+#################################################################################
+-->
+
 # AAS Server Manager
 
-AAS Server Manager is a Python library for managing connections to Asset Administration Shell (AAS) repositories and registries.
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](INSTALL.md)
+[![Pipeline status](https://gitlab.alm.em.ag/em/confinity_x_apps/engineering_app/tractus_x_open_source/badges/main/pipeline.svg)](https://gitlab.alm.em.ag/em/confinity_x_apps/engineering_app/tractus_x_open_source/-/pipelines)
 
-It combines the AAS HTTP client and AAS standard parser packages to provide:
+## Summary
 
-- A shell registry client
-- A submodel registry client
-- Cached `SdkWrapper` instances for AAS repository servers
-- Automatic repository discovery from shell and submodel descriptors
-- Primary-repository selection
-- Encoded-ID handling for AAS API requests
+The `aas-server-manager` project provides a Python library for managing connections to Asset Administration Shell (AAS) repositories and registries in the Tractus-X ecosystem.
+
+It centralizes shell and submodel registry clients, manages multiple AAS repository wrappers, and supports selecting a primary repository. The library uses Pydantic-based client configurations and the `aas-http-client` and `aas-standard-parser` packages for authenticated connections, endpoint discovery, and descriptor parsing.
+
+The repository includes pytest coverage for repository and registry connections, server-manager initialization, wrapper management, and primary-repository selection.
+
+## Features
+
+* Manage Asset Administration Shell and submodel registry clients.
+* Connect to and cache multiple AAS repository servers.
+* Automatically resolve repository endpoints from shell and submodel descriptors.
+* Select, read, add, and remove primary or additional repository wrappers.
+* Configure HTTPS/HTTP proxies, SSL verification, environment trust, and authentication.
+* Validate and normalize AAS client configurations with Pydantic.
+* Report connection and initialization issues through Python logging.
+* Check whether a newer `aas-server-manager` package is available on PyPI.
 
 ## Requirements
 
-- Python 3.13
-- Docker with Docker Compose
-- Visual Studio Code with the Dev Containers extension for the recommended setup
+* Python 3.13
+* Docker with Docker Compose
+* Visual Studio Code with the Dev Containers extension for the recommended setup
 
-Runtime dependencies are defined in `requirements.txt`:
+Runtime dependencies are defined in `requirements.txt` :
 
-- `aas-http-client==1.3.6`
-- `aas-standard-parser==0.8.6`
+* `aas-http-client==1.4.4`
+* `aas-standard-parser==0.8.9`
 
 ## Development setup
 
@@ -38,7 +82,7 @@ The dev container automatically installs the Python requirements. It starts Post
 | Slave AAS environment | `http://aas_environment_slave_asm:8085` |
 | PostgreSQL | `postgres:5432` |
 
-The primary and slave environments are also published on host ports `8084` and `8085`.
+The primary and slave environments are also published on host ports `8084` and `8085` .
 
 To run the services with Docker without opening the dev container, use:
 
@@ -48,20 +92,7 @@ docker compose -f .devcontainer/docker-compose.yaml up -d
 
 ## Installation
 
-Install the dependencies in a virtual environment:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-Add the repository root to `PYTHONPATH` when importing the package from a local checkout:
-
-```bash
-export PYTHONPATH="$PWD"
-```
+See [INSTALL.md](INSTALL.md) for prerequisites, copy-paste installation commands, local test services, verification, upgrade, uninstallation, troubleshooting, and support information.
 
 ## Usage
 
@@ -199,9 +230,31 @@ ruff check .
 
 Keep integration test server configurations out of version control if they contain credentials or environment-specific values.
 
+## Troubleshooting and FAQ
+
+* **A test or service cannot connect to a local AAS environment:** Start the Docker Compose services and verify port `8084` or `8085` is not occupied.
+* **The container status is unhealthy:** Inspect logs with `docker compose -f .devcontainer/docker-compose.yaml logs`.
+* **Python imports fail:** Confirm you activated `.venv` and set `PYTHONPATH="$PWD"` as described in [INSTALL.md](INSTALL.md).
+* **The tests use an incorrect endpoint:** From the host use `localhost:8084` or `localhost:8085`; inside the dev container use `aas_environment_asm:8084` or `aas_environment_slave_asm:8085`.
+
+See [INSTALL.md](INSTALL.md#troubleshooting-and-faq) for the complete troubleshooting guide.
+
+## Contributing
+
+Contributions are welcome. Before opening a merge request, read the [contribution guidelines](CONTRIBUTING.md) for the development workflow, quality checks, and pull-request expectations.
+
+## Contact
+
+* Report bugs or request features in the [GitLab issue tracker](https://gitlab.alm.em.ag/em/confinity_x_apps/engineering_app/tractus_x_open_source/-/issues).
+* For installation or integration questions, contact the maintainers of `:em engineering methods AG`.
+
 ## License
 
-This project declares the MIT license.
+This project is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for notable releases and changes.
 
 ## Authors
 
