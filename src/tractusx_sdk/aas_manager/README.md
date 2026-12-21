@@ -79,7 +79,7 @@ See [INSTALL.md](INSTALL.md) for prerequisites, copy-paste installation commands
 ### Create a server manager
 
 ```python
-from aas_server_manager import ServerManager
+from tractusx_sdk.aas_server_manager import ServerManager
 
 manager = ServerManager()
 ```
@@ -87,8 +87,8 @@ manager = ServerManager()
 ### Connect registry and repository clients
 
 ```python
-from aas_server_manager.classes.server_manager import connect_to_aas_server
-from aas_server_manager.models.database_models import create_aas_client_configuration
+from tractusx_sdk.aas_server_manager.classes.server_manager import connect_to_aas_server
+from tractusx_sdk.aas_server_manager.models.database_models import create_aas_client_configuration
 
 repository_config = create_aas_client_configuration(
     base_url="http://aas_environment_asm:8084",

@@ -104,7 +104,7 @@ Do not substitute third-party or unreviewed chart sources for the official Eclip
 
 ```bash
    python --version
-   python -c "from aas_server_manager import ServerManager; print(ServerManager.__name__)"
+   python -c "from tractusx_sdk.aas_server_manager import ServerManager; print(ServerManager.__name__)"
    ```
 
 2. Verify that the Docker services are running:

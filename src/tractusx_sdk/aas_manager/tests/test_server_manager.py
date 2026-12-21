@@ -20,11 +20,11 @@ from pathlib import Path
 import pytest
 from aas_http_client import SdkWrapper
 
-from aas_server_manager.classes.server_manager import (
+from tractusx_sdk.aas_server_manager.classes.server_manager import (
     ServerManager,
     connect_to_aas_server,
 )
-from aas_server_manager.models import database_models
+from tractusx_sdk.aas_server_manager.models import database_models
 
 CONFIG_FILE_REPO = "./tests/server_configs/aas_env.json"
 CONFIG_FILE_REPO_SLAVE = "./tests/server_configs/aas_env_slave.json"

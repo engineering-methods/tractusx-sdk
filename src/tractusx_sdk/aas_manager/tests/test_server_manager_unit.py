@@ -17,9 +17,9 @@
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from aas_server_manager.classes import server_manager as server_manager_module
-from aas_server_manager.classes.server_manager import ServerManager, connect_to_aas_server
-from aas_server_manager.models.database_models import create_aas_client_configuration
+from tractusx_sdk.aas_server_manager.classes import server_manager as server_manager_module
+from tractusx_sdk.aas_server_manager.classes.server_manager import ServerManager, connect_to_aas_server
+from tractusx_sdk.aas_server_manager.models.database_models import create_aas_client_configuration
 
 
 def _wrapper(base_url: str) -> SimpleNamespace:

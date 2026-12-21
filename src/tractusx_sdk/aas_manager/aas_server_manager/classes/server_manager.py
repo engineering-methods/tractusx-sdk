@@ -21,11 +21,11 @@ import logging
 from aas_http_client import AASConnectionError, AasHttpClient, SdkWrapper, sdk_wrapper
 from aas_standard_parser import descriptor_json_helper
 
-from aas_server_manager.models.database_models import (
+from tractusx_sdk.aas_server_manager.models.database_models import (
     AasClientConfiguration,
     create_aas_client_configuration,
 )
-from aas_server_manager.utilities.constants import StatusCode
+from tractusx_sdk.aas_server_manager.utilities.constants import StatusCode
 
 _logger = logging.getLogger(__name__)
 

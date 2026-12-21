@@ -19,8 +19,8 @@
 import importlib.metadata
 from datetime import UTC, datetime
 
-from aas_server_manager.classes.server_manager import ServerManager
-from aas_server_manager.utilities.version_check import check_for_update
+from tractusx_sdk.aas_server_manager.classes.server_manager import ServerManager
+from tractusx_sdk.aas_server_manager.utilities.version_check import check_for_update
 
 __copyright__ = f"Copyright (C) {datetime.now(tz=UTC).year} :em engineering methods AG. All rights reserved."
 __author__ = "Daniel Klein"
