@@ -36,7 +36,7 @@ class ServerManager:
     __shell_registry_client: AasHttpClient
     __sm_registry_client: AasHttpClient
     __repo_server_wrappers: dict[str, SdkWrapper]
-    __primary_repo_wrapper: SdkWrapper
+    __primary_repo_wrapper: SdkWrapper | None
 
     def __init__(self):
         """Initialize ServerManager with default values."""
@@ -137,7 +137,7 @@ class ServerManager:
         """
         return self.__sm_registry_client
 
-    def add_repository_wrapper(self, wrapper: SdkWrapper, primary: bool = False) -> None:
+    def add_repository_wrapper(self, wrapper: SdkWrapper, *, primary: bool = False) -> None:
         """Add a repository wrapper to the manager.
 
         :param wrapper: The repository wrapper to add
@@ -196,6 +196,10 @@ class ServerManager:
         try:
             wrapper = connect_to_aas_server(client_configuration)
 
+            if wrapper is None:
+                _logger.error(f"Failed to connect to AAS server at base URL '{base_url}'.")
+                raise RuntimeError(f"Failed to connect to AAS server at base URL '{base_url}'.")
+
             _logger.info(f"AAS server wrapper for base URL '{base_url}' created.")
             self.add_repository_wrapper(wrapper)
             return wrapper
@@ -223,7 +227,16 @@ class ServerManager:
             return None
 
         href = descriptor_json_helper.get_endpoint_href_by_index(descriptor)
+
+        if href is None:
+            _logger.warning(f"No endpoint href found for shell with ID '{shell_identifier}'.")
+            return None
+
         href_data = descriptor_json_helper.parse_endpoint_href(href)
+
+        if href_data is None:
+            _logger.warning(f"Failed to parse endpoint href for shell with ID '{shell_identifier}'.")
+            return None
 
         return self.get_or_create_repository_wrapper(href_data.base_url)
 
@@ -261,7 +274,16 @@ class ServerManager:
             return None
 
         href = descriptor_json_helper.get_endpoint_href_by_index(descriptor)
+
+        if href is None:
+            _logger.warning(f"No endpoint href found for submodel with ID '{submodel_identifier}'.")
+            return None
+
         href_data = descriptor_json_helper.parse_endpoint_href(href)
+
+        if href_data is None:
+            _logger.warning(f"Failed to parse endpoint href for submodel with ID '{submodel_identifier}'.")
+            return None
 
         return self.get_or_create_repository_wrapper(href_data.base_url)
 
