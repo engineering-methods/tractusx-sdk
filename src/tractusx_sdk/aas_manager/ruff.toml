@@ -15,7 +15,7 @@
 #################################################################################
 
 # source dirs
-src = ["aas_http_client"]
+src = ["aas_server_manager"]
 
 # set cache dir to our project's cache dir
 cache-dir = "~/.cache/ruff"

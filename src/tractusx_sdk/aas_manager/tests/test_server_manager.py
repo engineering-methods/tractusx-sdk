@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 
 import pytest
-from tractusx_sdk.aas_manager.aas_http_client import SdkWrapper
+from aas_http_client import SdkWrapper
 
 from tractusx_sdk.aas_server_manager.classes.server_manager import (
     ServerManager,

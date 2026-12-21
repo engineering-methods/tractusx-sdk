@@ -18,8 +18,8 @@
 
 import logging
 
-from tractusx_sdk.aas_manager.aas_http_client import AASConnectionError, AasHttpClient, SdkWrapper, sdk_wrapper
-from tractusx_sdk.aas_manager.aas_standard_parser import descriptor_json_helper
+from aas_http_client import AASConnectionError, AasHttpClient, SdkWrapper, sdk_wrapper
+from aas_standard_parser import descriptor_json_helper
 
 from tractusx_sdk.aas_server_manager.models.database_models import (
     AasClientConfiguration,
