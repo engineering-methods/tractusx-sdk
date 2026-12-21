@@ -35,7 +35,7 @@ def check_for_update(package_name="aas-server-manager"):
         latest_version = requests.get(pypi_url, timeout=3).json()["info"]["version"]
 
         if current_version != latest_version:
-            print(
+            _logger.warning(
                 f"⚠️  A new version for package '{package_name}' is available: "
                 f"{latest_version} (currently installed: {current_version}). "
                 f"Use the following command to update the package: pip install --upgrade {package_name}"
